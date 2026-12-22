@@ -42,7 +42,7 @@ export default function App() {
   const [productos, setProductos] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:8081/api/productos')
+    fetch((import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/productos')
       .then((res) => {
         if (!res.ok) throw new Error('Error al cargar productos: ' + res.status);
         return res.json();

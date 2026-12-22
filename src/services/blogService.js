@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8081/api/blogs";
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/blogs';
 
 const getAuthHeaders = () => {
   const sesion = JSON.parse(localStorage.getItem("sesionActiva") || "null");

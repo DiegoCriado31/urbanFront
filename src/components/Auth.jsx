@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './Auth.css';
 
-const API_URL = 'http://localhost:8081/api/usuarios';
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/usuarios';
 
 const REGIONES_CHILE = {
   'Metropolitana de Santiago': [

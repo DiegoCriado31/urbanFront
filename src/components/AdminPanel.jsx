@@ -6,8 +6,8 @@ import EditProducto from './EditProducto';
 import EditUsuario from './EditUsuario';
 import './AdminPanel.css';
 
-const API_PRODUCTOS = 'http://localhost:8081/api/productos';
-const API_USUARIOS = 'http://localhost:8081/api/usuarios';
+const API_PRODUCTOS = (import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/productos';
+const API_USUARIOS = (import.meta.env.VITE_API_URL || 'http://localhost:8081') + '/api/usuarios';
 
 const getAuthHeaders = () => {
   const sesion = JSON.parse(localStorage.getItem('sesionActiva') || 'null');
